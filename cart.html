@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundBolt</title>
+  <link rel="icon" href="img/logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* Dark mode */
+  body.dark {
+    background-color: #121212;
+    color: #f5f5f5;
+  }
+  
+  /* Button styling */
+  .theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 10px;
+    transition: background 0.3s ease;
+    margin: 20px;
+  }
+  
+  .theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+  
+  /* Dark mode hover */
+  body.dark .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Icon styling */
+  .icon {
+    width: 20px;
+    height: 20px;
+    color: inherit;
+  }
+  
+  /* Hidden utility */
+  .hidden {
+    display: none;
+  }
+  
+  .bolt{
+    color: goldenrod;
+    font-family: cursive;
+}
+
+.logo img{
+    width: 24px;
+    height: 24px;
+}
+
+a{
+    text-decoration: none;
+    color: grey;
+    transition: 0.3s;
+}
+
+a:hover{
+    border: none;
+    border-bottom: 1px solid gray;
+}
+
+a:nth-child(4){
+    border: 1px solid goldenrod;
+    padding: 5px 20px;
+    border-radius: 20px;
+    color: white;
+    background-color: goldenrod;
+    transition: 0.5s;
+    box-shadow: 0 0 4px black;
+}
+
+a:nth-child(4):hover{
+    box-shadow: 0 0 6px black;
+    background-color: transparent;
+    color: goldenrod;
+}
+
+header{
+    width: 1140px;
+    max-width: 90%;
+    background-color: transparent;
+    margin: auto;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+
+header .logo{
+    font-weight: bold;
+}
+
+header nav a {
+    margin-left: 30px;
+}
+
+
+
+.menu-icon{
+    width: 25px;
+    height: 25px;
+    display: none;
+}
+
+.sidebar{
+    position: fixed;
+    top: 0%;
+    bottom: 70%;
+    width: 0%;
+    right: 0%;
+    background-color: #000000b8;
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    box-shadow: 0 0 20px rgba(211, 211, 211, 0.411);
+    border-bottom-left-radius: 100%;
+    opacity: 0;
+}
+
+.close-icon{
+    font-size: 50px;
+    color: lightgray;
+    padding-left: 10px;
+    cursor: pointer;
+}
+
+.sidebar ul{
+    padding-left: 20px;
+}
+
+.sidebar li{
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.sidebar ul li a{
+   text-decoration: none;
+   color: lightgray;
+   font-size: 30px;
+   font-weight: 700;
+   text-shadow: 0 0 15px gray rgba(128, 128, 128, 0.256);
+}
+
+.sidebar .social-icons{
+    padding-left: 20px;
+    margin-top: 60px;
+}
+
+.sidebar .social-icons img{
+    padding: 5px 5px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+.sidebar.open-sidebar{
+    animation: openSidebarAnimation 1.5s forwards;
+}
+
+@keyframes openSidebarAnimation{
+    to{
+        width: 80%;
+        opacity: 1;
+        bottom: 0;
+        border-radius: 0;
+    }
+}
+.sidebar.close-sidebar{
+    animation: closeSidebarAnimation 1.5s forwards;
+}
+@keyframes closeSidebarAnimation{
+    from{
+        width: 80%;
+        opacity: 1;
+        bottom: 0;
+        border-radius: 0;
+    }
+    to{
+        width: 0;
+        opacity: 0;
+        bottom: 70%;
+        border-bottom-left-radius: 50%; 
+    }
+}
+
+
+    .header {
+      background-color: goldenrod;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: white;
+      color: goldenrod;
+      font-size: 0.8rem;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: transparent;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      width: 260px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      padding-top: 5%;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .card-content {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-content p {
+      color: #555;
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-content button {
+      background-color: goldenrod;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .card-content button:hover {
+      background-color: #e5b640;
+    }
+
+    .cart-page {
+      padding: 2rem;
+      border-top: 2px solid goldenrod;
+      background: #fff;
+    }
+
+    .cart-page h2 {
+      margin-bottom: 1rem;
+      text-align: center;
+      color: goldenrod;
+    }
+
+    .cart-items {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding: 0.7rem 0;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item h4 {
+      color: #333;
+    }
+
+    .total {
+      text-align: right;
+      font-weight: bold;
+      margin-top: 1rem;
+      color: goldenrod;
+    }
+
+    .purchase-btn {
+      display: block;
+      margin: 1.5rem auto 0;
+      background: goldenrod;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .purchase-btn:hover {
+      background: #e5b640;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 1.2rem;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      header nav a{
+        display: none;
+    }
+
+    .menu-icon{
+        display: inline;
+    }
+
+    }
+  </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/logo.png" alt="">
+            SOUND<span class="bolt">BOLT</span>
+        </div>
+
+        <div class="dark-mode-container">
+            <button id="theme-toggle" class="theme-toggle">
+              <!-- Dark SVG Icon -->
+              <svg
+                id="theme-toggle-dark-icon"
+                class="icon hidden"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+                ></path>
+              </svg>
+          
+              <!-- Light SVG Icon -->
+              <svg
+                id="theme-toggle-light-icon"
+                class="icon hidden"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          
+        
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#info">Info</a>
+            <a href="cart.html">Cart</a>
+            <a href="sign.html">Sign In</a>
+        </nav>
+
+        <div class="menu-icon">
+            <img src="img/icon-hamburger.svg" alt="menu">
+        </div> 
+
+    </header>
+
+    <div class="sidebar">
+        <div class="close-icon">
+            <img src="img/icon-close.svg" alt="close">
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#info">Info</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="sign.html">Sign In</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="#"><img src="img/twitter.svg" alt="twitter"></a>
+            <a href="#"><img src="img/instagram.svg" alt="whatsapp"></a>
+            <a href="#"><img src="img/facebook.svg" alt="mail"></a>
+        </div>
+    </div>
+
+
+
+  <div class="header">
+    <h1>🎧 SoundBolt Headphones</h1>
+    <div class="cart-icon" id="cart-icon">
+      🛒
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+</div>
+
+  <!-- Products Section -->
+  <section class="container" id="product-list">
+    <div class="card">
+      <img src="img/thin.png" alt="Headphone 1">
+      <div class="card-content">
+        <h3>Wireless Bass Headphones</h3>
+        <p>$120</p>
+        <button onclick="addToCart('Wireless Bass Headphones', 120)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/green.png" alt="Headphone 2">
+      <div class="card-content">
+        <h3>Noise Cancelling Pro</h3>
+        <p>$150</p>
+        <button onclick="addToCart('Noise Cancelling Pro', 150)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/mic.png" alt="Headphone 3">
+      <div class="card-content">
+        <h3>Studio Master</h3>
+        <p>$180</p>
+        <button onclick="addToCart('Studio Master', 180)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/sleek.png" alt="Headphone 4">
+      <div class="card-content">
+        <h3>Bluetooth Sport Edition</h3>
+        <p>$90</p>
+        <button onclick="addToCart('Bluetooth Sport Edition', 90)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/neonblue.png" alt="Headphone 5">
+      <div class="card-content">
+        <h3>Classic Wired Pro</h3>
+        <p>$75</p>
+        <button onclick="addToCart('Classic Wired Pro', 75)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/roundphones.png" alt="Headphone 6">
+      <div class="card-content">
+        <h3>Gaming ThunderX</h3>
+        <p>$130</p>
+        <button onclick="addToCart('Gaming ThunderX', 130)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Section -->
+  <section class="cart-page">
+    <h2>Your Cart</h2>
+    <div class="cart-items" id="cart-items">
+      <p style="text-align:center; color:#777;">No items in cart yet.</p>
+    </div>
+    <button class="purchase-btn" onclick="purchaseItems()">Purchase</button>
+  </section>
+
+  <script>
+    let cart = [];
+    const cartCount = document.getElementById('cart-count');
+    const cartItemsContainer = document.getElementById('cart-items');
+
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      updateCart();
+    }
+
+    function updateCart() {
+      cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      cartItemsContainer.innerHTML = '';
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p style="text-align:center; color:#777;">No items in cart yet.</p>';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `
+          <h4>${item.name} (x${item.quantity})</h4>
+          <p>$${item.price * item.quantity}</p>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+
+      const totalDiv = document.createElement('div');
+      totalDiv.classList.add('total');
+      totalDiv.textContent = `Total: $${total}`;
+      cartItemsContainer.appendChild(totalDiv);
+    }
+
+    function purchaseItems() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert('Thank you for your purchase!');
+      cart = [];
+      updateCart();
+    }
+
+    // Scroll Animation
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+
+    //darkmode
+    const themeToggleBtn = document.getElementById('theme-toggle');
+const darkIcon = document.getElementById('theme-toggle-dark-icon');
+const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+// Check stored theme preference
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark');
+  darkIcon.classList.add('hidden');
+  lightIcon.classList.remove('hidden');
+} else {
+  lightIcon.classList.add('hidden');
+  darkIcon.classList.remove('hidden');
+}
+
+// Toggle theme on button click
+themeToggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+
+  if (document.body.classList.contains('dark')) {
+    localStorage.setItem('theme', 'dark');
+    darkIcon.classList.add('hidden');
+    lightIcon.classList.remove('hidden');
+  } else {
+    localStorage.setItem('theme', 'light');
+    lightIcon.classList.add('hidden');
+    darkIcon.classList.remove('hidden');
+  }
+});
+
+
+//sidebar
+const sideBar = document.querySelector('.sidebar');
+const menu = document.querySelector('.menu-icon');
+const close = document.querySelector('.close-icon');
+
+
+menu.addEventListener('click', function(){
+    sideBar.classList.remove("close-sidebar")
+    sideBar.classList.add("open-sidebar")
+
+})
+
+close.addEventListener('click', function(){
+    sideBar.classList.remove("open-sidebar")
+    sideBar.classList.add("close-sidebar")
+})
+  </script>
+
+</body>
+</html>
